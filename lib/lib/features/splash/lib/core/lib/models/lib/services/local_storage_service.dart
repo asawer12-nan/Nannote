@@ -1,8 +1,16 @@
 import '../models/note_model.dart';
 
 
-
 class LocalStorageService {
+
+
+static final LocalStorageService instance =
+
+LocalStorageService._internal();
+
+
+
+LocalStorageService._internal();
 
 
 
@@ -45,7 +53,7 @@ String id
 
 _notes.removeWhere(
 
-(note)=>note.id == id
+(note)=> note.id == id
 
 );
 
