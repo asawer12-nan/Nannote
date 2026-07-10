@@ -14,7 +14,7 @@ final int size;
 final DateTime createdAt;
 
 final bool offlineAvailable;
-
+final String category;
 
 
 FileModel({
@@ -32,7 +32,7 @@ required this.size,
 required this.createdAt,
 
 required this.offlineAvailable,
-
+required this.category,
 });
 
 
@@ -60,7 +60,9 @@ createdAt.toIso8601String(),
 "offlineAvailable":
 
 offlineAvailable,
+"category":
 
+category,
 
 };
 
@@ -107,7 +109,9 @@ offlineAvailable:
 
 map["offlineAvailable"],
 
+category:
 
+map["category"] ?? "Personal",
 );
 
 
