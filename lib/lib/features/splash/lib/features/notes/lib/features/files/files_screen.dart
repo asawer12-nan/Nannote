@@ -8,7 +8,7 @@ import '../../services/offline_file_service.dart';
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
-
+import 'file_preview_screen.dart';
 
 
 class FilesScreen extends StatefulWidget {
@@ -478,6 +478,27 @@ return Card(
 child:
 
 ListTile(
+onTap: (){
+
+Navigator.push(
+
+context,
+
+MaterialPageRoute(
+
+builder:(context)=>
+
+FilePreviewScreen(
+
+file:file,
+
+),
+
+),
+
+);
+
+},
 
 
 leading:
