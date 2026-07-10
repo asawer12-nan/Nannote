@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import '../../models/file_model.dart';
 
 import '../../services/file_storage_service.dart';
+import '../../services/offline_file_service.dart';
+
+import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 
@@ -74,6 +77,9 @@ if(result != null){
 final file = result.files.first;
 
 
+final savedPath = await OfflineFileService.instance
+    .saveFile(File(file.path!));
+
 
 final newFile = FileModel(
 
@@ -83,7 +89,7 @@ name: file.name,
 
 type: file.extension ?? "unknown",
 
-path: file.path ?? "",
+path: savedPath,
 
 size: file.size,
 
@@ -94,20 +100,14 @@ offlineAvailable: true,
 );
 
 
-
 await storage.addFile(newFile);
-
 
 
 loadFiles();
 
-
 }
 
-
 }
-
-
 
 Future<void> deleteFile(String id) async {
 
