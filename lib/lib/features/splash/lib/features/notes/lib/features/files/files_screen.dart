@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
+
 import '../../models/file_model.dart';
 
 import '../../services/file_storage_service.dart';
 
 import 'package:file_picker/file_picker.dart';
 
+
+
 class FilesScreen extends StatefulWidget {
+
 
 const FilesScreen({super.key});
 
@@ -14,8 +18,47 @@ const FilesScreen({super.key});
 @override
 State<FilesScreen> createState() => _FilesScreenState();
 
+
 }
+
+
+
 class _FilesScreenState extends State<FilesScreen> {
+
+
+final storage = FileStorageService.instance;
+
+
+List<FileModel> files = [];
+
+
+
+@override
+void initState(){
+
+super.initState();
+
+loadFiles();
+
+}
+
+
+
+Future<void> loadFiles() async {
+
+
+final data = await storage.getFiles();
+
+
+setState((){
+
+files = data;
+
+});
+
+
+}
+
 
 
 Future<void> pickFile() async {
@@ -24,10 +67,12 @@ Future<void> pickFile() async {
 final result = await FilePicker.platform.pickFiles();
 
 
+
 if(result != null){
 
 
 final file = result.files.first;
+
 
 
 final newFile = FileModel(
@@ -49,34 +94,47 @@ offlineAvailable: true,
 );
 
 
-await FileStorageService.instance.addFile(newFile);
+
+await storage.addFile(newFile);
+
+
+
+loadFiles();
 
 
 }
 
 
 }
+
+
+
+Future<void> deleteFile(String id) async {
+
+
+await storage.deleteFile(id);
+
+
+loadFiles();
+
+
+}
+
+
 
 
 @override
 Widget build(BuildContext context){
 
-//
 
 return Scaffold(
 
 
-appBar:
-
-AppBar(
+appBar: AppBar(
 
 title:
 
-const Text(
-
-"Files 📂"
-
-),
+const Text("Files 📂"),
 
 backgroundColor:
 
@@ -86,27 +144,84 @@ const Color(0xff7B2CBF),
 
 
 
-body:
+floatingActionButton:
 
-Center(
+FloatingActionButton(
+
+backgroundColor:
+
+const Color(0xff7B2CBF),
+
 
 child:
 
-Column(
-
-mainAxisAlignment:
-
-MainAxisAlignment.center,
+const Icon(Icons.upload_file),
 
 
-children:[
+onPressed:
 
+pickFile,
+
+
+),
+
+
+
+body:
+
+
+files.isEmpty
+
+?
+
+const Center(
+
+child:
+
+Text(
+
+"No files yet 📂",
+
+style:
+
+TextStyle(fontSize:18),
+
+),
+
+)
+
+
+
+:
+
+ListView.builder(
+
+itemCount:
+
+files.length,
+
+
+itemBuilder:
+
+(context,index){
+
+
+final file = files[index];
+
+
+return Card(
+
+
+child:
+
+ListTile(
+
+
+leading:
 
 const Icon(
 
-Icons.folder,
-
-size:80,
+Icons.insert_drive_file,
 
 color:
 
@@ -116,50 +231,51 @@ Color(0xff7B2CBF),
 
 
 
-const SizedBox(height:20),
+title:
 
+Text(
 
-
-const Text(
-
-"No files yet",
-
-style:
-
-TextStyle(
-
-fontSize:20,
-
-),
+file.name,
 
 ),
 
 
 
-const SizedBox(height:30),
+subtitle:
+
+Text(
+
+file.type.toUpperCase(),
+
+),
 
 
 
-ElevatedButton.icon(
+trailing:
+
+IconButton(
 
 icon:
 
-const Icon(Icons.upload_file),
-
-
-label:
-
-const Text(
-
-"Add File"
-
-),
-
+const Icon(Icons.delete),
 
 
 onPressed:(){
 
-pickFile();
+deleteFile(file.id);
+
+},
+
+),
+
+
+
+),
+
+
+
+);
+
 
 },
 
@@ -167,15 +283,6 @@ pickFile();
 
 ),
 
-
-
-],
-
-
-),
-
-
-),
 
 
 );
