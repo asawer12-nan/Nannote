@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
+
 import 'core/app_theme.dart';
 
+import 'features/splash/splash_screen.dart';
+
+
+
 class NannoteApp extends StatelessWidget {
+
 
   const NannoteApp({super.key});
 
@@ -9,31 +15,24 @@ class NannoteApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 
+
     return MaterialApp(
 
       title: "Nannote AI",
 
       debugShowCheckedModeBanner: false,
 
+
       theme: AppTheme.light,
 
-      home: const Scaffold(
 
-        body: Center(
+      home: const SplashScreen(),
 
-          child: Text(
-            "Nannote AI 🚀",
-            style: TextStyle(
-              fontSize: 30,
-            ),
-          ),
-
-        ),
-
-      ),
 
     );
 
+
   }
+
 
 }
