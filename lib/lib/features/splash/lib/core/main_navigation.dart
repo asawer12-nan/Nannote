@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../features/home/home_screen.dart';
-
+import '../features/notes/notes_screen.dart';
 
 
 class MainNavigation extends StatefulWidget {
@@ -34,13 +34,31 @@ int currentIndex = 0;
 
 final pages = [
 
+final pages = [
+
 const HomeScreen(),
+
+const NotesScreen(),
 
 const Center(
 
-child: Text("Notes 📝"),
+child: Text("AI 🤖"),
 
 ),
+
+const Center(
+
+child: Text("Files 📂"),
+
+),
+
+const Center(
+
+child: Text("Profile 👤"),
+
+),
+
+];
 
 const Center(
 
