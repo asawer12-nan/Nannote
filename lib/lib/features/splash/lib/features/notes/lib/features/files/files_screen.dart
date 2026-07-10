@@ -50,6 +50,7 @@ final List<String> categories = [
 
 
 String selectedCategory = "Personal 📌";
+    String selectedFilter = "All";
 TextEditingController searchController = TextEditingController();
 IconData getFileIcon(String type){
 
@@ -211,7 +212,7 @@ category: selectedCategory,
 
 
 await storage.addFile(newFile);
-
+selectedFilter = "All";
 
 loadFiles();
 
@@ -250,7 +251,38 @@ return file.name
 
 
 }
+void filterByCategory(String category){
 
+setState((){
+
+
+selectedFilter = category;
+
+
+if(category == "All"){
+
+
+filteredFiles = files;
+
+
+}else{
+
+
+filteredFiles = files.where((file){
+
+return file.category == category;
+
+
+}).toList();
+
+
+}
+
+
+});
+
+
+}
 @override
 Widget build(BuildContext context){
 
@@ -340,7 +372,63 @@ OutlineInputBorder(),
 ),
 
 ),
+SizedBox(
 
+height:50,
+
+child:
+
+ListView(
+
+scrollDirection: Axis.horizontal,
+
+children:
+
+
+[
+
+"All",
+
+...categories
+
+].map((category){
+
+
+return Padding(
+
+padding:
+
+const EdgeInsets.symmetric(horizontal:5),
+
+
+child:
+
+ChoiceChip(
+
+label: Text(category),
+
+selected:
+
+selectedFilter == category,
+
+
+onSelected:(_){
+
+filterByCategory(category);
+
+},
+
+
+),
+
+);
+
+
+}).toList(),
+
+),
+
+),
 
 Expanded(
 
@@ -420,7 +508,9 @@ subtitle:
 
 Text(
 
-"${file.type.toUpperCase()} • ${(file.size / 1024).toStringAsFixed(1)} KB\n${file.createdAt.day}/${file.createdAt.month}/${file.createdAt.year}",
+"${file.type.toUpperCase()} • ${(file.size / 1024).toStringAsFixed(1)} KB\n"
+"${file.category}\n"
+"${file.createdAt.day}/${file.createdAt.month}/${file.createdAt.year}",
 
 ),
 
