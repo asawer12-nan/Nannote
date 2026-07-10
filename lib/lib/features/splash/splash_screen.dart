@@ -1,70 +1,140 @@
 import 'package:flutter/material.dart';
 
-
-class SplashScreen extends StatelessWidget {
-
-  const SplashScreen({super.key});
+import '../home/home_screen.dart';
 
 
-  @override
-  Widget build(BuildContext context) {
 
-    return Scaffold(
-
-      backgroundColor: const Color(0xff7B2CBF),
-
-      body: Center(
-
-        child: Column(
-
-          mainAxisAlignment: MainAxisAlignment.center,
-
-          children: [
-
-            const Text(
-
-              "Nannote",
-
-              style: TextStyle(
-
-                color: Colors.white,
-
-                fontSize: 45,
-
-                fontWeight: FontWeight.bold,
-
-              ),
-
-            ),
+class SplashScreen extends StatefulWidget {
 
 
-            const SizedBox(height:20),
+const SplashScreen({super.key});
 
 
-            const Text(
 
-              "AI Workspace for Learning & Productivity",
+@override
+State<SplashScreen> createState()
 
-              textAlign: TextAlign.center,
+=> _SplashScreenState();
 
-              style: TextStyle(
 
-                color: Colors.white,
+}
 
-                fontSize: 16,
 
-              ),
 
-            ),
+class _SplashScreenState
 
-          ],
+extends State<SplashScreen>{
 
-        ),
 
-      ),
 
-    );
+@override
+void initState(){
 
-  }
+super.initState();
+
+
+Future.delayed(
+
+const Duration(seconds:3),
+
+(){
+
+Navigator.pushReplacement(
+
+context,
+
+MaterialPageRoute(
+
+builder:(context)
+
+=> const HomeScreen(),
+
+),
+
+);
+
+
+},
+
+);
+
+
+}
+
+
+
+
+@override
+Widget build(BuildContext context){
+
+
+return Scaffold(
+
+backgroundColor:
+
+const Color(0xff7B2CBF),
+
+
+body:
+
+Center(
+
+child:
+
+Column(
+
+mainAxisAlignment:
+
+MainAxisAlignment.center,
+
+
+children:[
+
+
+
+const Text(
+
+"Nannote",
+
+style:
+
+TextStyle(
+
+color:Colors.white,
+
+fontSize:45,
+
+fontWeight:FontWeight.bold,
+
+),
+
+),
+
+
+
+const SizedBox(height:20),
+
+
+
+const CircularProgressIndicator(
+
+color:Colors.white,
+
+),
+
+
+
+],
+
+),
+
+),
+
+
+);
+
+
+}
+
 
 }
