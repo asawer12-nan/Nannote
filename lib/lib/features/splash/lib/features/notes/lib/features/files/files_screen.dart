@@ -5,11 +5,23 @@ import '../../services/file_storage_service.dart';
 
 import 'package:file_picker/file_picker.dart';
 
-class FilesScreen extends StatelessWidget {Future<void> pickFile() async {
+class FilesScreen extends StatefulWidget {
+
+const FilesScreen({super.key});
+
+
+
+@override
+State<FilesScreen> createState() => _FilesScreenState();
+
+}
+class _FilesScreenState extends State<FilesScreen> {
+
+
+Future<void> pickFile() async {
 
 
 final result = await FilePicker.platform.pickFiles();
-
 
 
 if(result != null){
@@ -18,61 +30,38 @@ if(result != null){
 final file = result.files.first;
 
 
-
 final newFile = FileModel(
 
-id:
+id: DateTime.now().toString(),
 
-DateTime.now().toString(),
+name: file.name,
 
-name:
+type: file.extension ?? "unknown",
 
-file.name,
+path: file.path ?? "",
 
-type:
+size: file.size,
 
-file.extension ?? "unknown",
+createdAt: DateTime.now(),
 
-path:
-
-file.path ?? "",
-
-size:
-
-file.size,
-
-createdAt:
-
-DateTime.now(),
-
-offlineAvailable:
-
-true,
+offlineAvailable: true,
 
 );
 
 
-
-await FileStorageService.instance
-
-.addFile(newFile);
-
+await FileStorageService.instance.addFile(newFile);
 
 
 }
 
 
-
 }
-
-
-const FilesScreen({super.key});
-
 
 
 @override
 Widget build(BuildContext context){
 
+//
 
 return Scaffold(
 
@@ -170,7 +159,7 @@ const Text(
 
 onPressed:(){
 
-
+pickFile();
 
 },
 
