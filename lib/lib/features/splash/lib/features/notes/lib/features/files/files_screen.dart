@@ -33,7 +33,9 @@ final storage = FileStorageService.instance;
 
 
 List<FileModel> files = [];
+List<FileModel> filteredFiles = [];
 
+TextEditingController searchController = TextEditingController();
 IconData getFileIcon(String type){
 
 switch(type.toLowerCase()){
@@ -95,6 +97,8 @@ final data = await storage.getFiles();
 setState((){
 
 files = data;
+
+filteredFiles = data;
 
 });
 
@@ -160,7 +164,25 @@ loadFiles();
 }
 
 
+void searchFiles(String value){
 
+setState((){
+
+
+filteredFiles = files.where((file){
+
+return file.name
+.toLowerCase()
+.contains(value.toLowerCase());
+
+
+}).toList();
+
+
+});
+
+
+}
 
 @override
 Widget build(BuildContext context){
@@ -207,7 +229,55 @@ pickFile,
 
 
 body:
+Column(
 
+children:[
+
+
+Padding(
+
+padding: const EdgeInsets.all(12),
+
+child:
+
+TextField(
+
+controller:
+
+searchController,
+
+
+onChanged:
+
+searchFiles,
+
+
+decoration:
+
+const InputDecoration(
+
+hintText:
+
+"Search files 🔍",
+
+prefixIcon:
+
+Icon(Icons.search),
+
+border:
+
+OutlineInputBorder(),
+
+),
+
+),
+
+),
+
+
+Expanded(
+
+child:
 
 files.isEmpty
 
@@ -237,7 +307,7 @@ ListView.builder(
 
 itemCount:
 
-files.length,
+filteredFiles.length,
 
 
 itemBuilder:
@@ -245,11 +315,10 @@ itemBuilder:
 (context,index){
 
 
-final file = files[index];
+final file = filteredFiles[index];
 
 
 return Card(
-
 
 child:
 
@@ -289,6 +358,7 @@ Text(
 ),
 
 
+
 trailing:
 
 IconButton(
@@ -307,26 +377,23 @@ deleteFile(file.id);
 ),
 
 
-
 ),
-
-
 
 );
 
 
 },
 
-
-
 ),
 
+),
+        ],
 
+),
 
 );
 
 
 }
-
 
 }
