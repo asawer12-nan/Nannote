@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../models/note_model.dart';
+
+import '../../services/local_storage_service.dart';
+
 
 
 class NotesScreen extends StatefulWidget {
@@ -14,43 +18,46 @@ State<NotesScreen> createState()
 
 => _NotesScreenState();
 
+}
+
+
+
+class _NotesScreenState extends State<NotesScreen>{
+
+
+
+final storage = LocalStorageService.instance;
+
+
+List<NoteModel> notes = [];
+
+
+
+final controller = TextEditingController();
+
+
+
+@override
+void initState(){
+
+super.initState();
+
+loadNotes();
 
 }
 
 
 
-class _NotesScreenState
-
-extends State<NotesScreen>{
+Future<void> loadNotes() async {
 
 
-
-final List<String> notes=[];
-
-
-
-final controller =
-
-TextEditingController();
-
-
-
-void addNote(){
-
-
-if(controller.text.isEmpty)
-
-return;
-
+final data = await storage.getNotes();
 
 
 setState((){
 
 
-notes.add(controller.text);
-
-
-controller.clear();
+notes=data;
 
 
 });
@@ -60,13 +67,77 @@ controller.clear();
 
 
 
+Future<void> addNote() async {
+
+
+
+if(controller.text.trim().isEmpty)
+
+return;
+
+
+
+final note = NoteModel(
+
+id:
+
+DateTime.now()
+
+.toString(),
+
+
+title:
+
+"New Note",
+
+
+content:
+
+controller.text,
+
+
+createdAt:
+
+DateTime.now(),
+
+);
+
+
+
+await storage.saveNote(note);
+
+
+
+controller.clear();
+
+
+
+loadNotes();
+
+
+
+}
+
+
+
+Future<void> deleteNote(String id) async {
+
+
+await storage.deleteNote(id);
+
+
+loadNotes();
+
+
+}
+
+
 
 @override
 Widget build(BuildContext context){
 
 
 return Scaffold(
-
 
 
 appBar:
@@ -81,11 +152,9 @@ const Text(
 
 ),
 
-
 backgroundColor:
 
 const Color(0xff7B2CBF),
-
 
 ),
 
@@ -114,7 +183,6 @@ showDialog(
 
 context:context,
 
-
 builder:(context){
 
 
@@ -140,13 +208,16 @@ controller:
 controller,
 
 
+maxLines:5,
+
+
 decoration:
 
 const InputDecoration(
 
 hintText:
 
-"Write your note..."
+"Write something..."
 
 ),
 
@@ -157,7 +228,6 @@ hintText:
 actions:[
 
 
-
 TextButton(
 
 onPressed:(){
@@ -165,7 +235,6 @@ onPressed:(){
 Navigator.pop(context);
 
 },
-
 
 child:
 
@@ -188,13 +257,11 @@ Navigator.pop(context);
 
 },
 
-
 child:
 
 const Text("Save"),
 
 ),
-
 
 
 ],
@@ -204,15 +271,13 @@ const Text("Save"),
 );
 
 
-
 },
+
 
 );
 
 
-
 },
-
 
 
 ),
@@ -220,6 +285,7 @@ const Text("Save"),
 
 
 body:
+
 
 notes.isEmpty
 
@@ -231,7 +297,7 @@ child:
 
 Text(
 
-"No Notes Yet"
+"No Notes Yet 📝"
 
 ),
 
@@ -254,25 +320,50 @@ itemBuilder:
 
 
 
+final note=notes[index];
+
+
+
 return Card(
 
 child:
 
 ListTile(
 
+
+
 title:
 
 Text(
 
-notes[index],
+note.title
 
 ),
 
 
+
+subtitle:
+
+Text(
+
+note.content
+
 ),
 
-);
 
+
+trailing:
+
+IconButton(
+
+icon:
+
+const Icon(Icons.delete),
+
+
+onPressed:(){
+
+deleteNote(note.id);
 
 },
 
@@ -280,10 +371,27 @@ notes[index],
 
 
 
+),
+
+
 );
 
 
+
+},
+
+
+
+),
+
+
+
+);
+
+
+
 }
+
 
 
 }
