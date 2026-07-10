@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../features/home/home_screen.dart';
 import '../features/notes/notes_screen.dart';
-
+import '../features/files/files_screen.dart';
 
 class MainNavigation extends StatefulWidget {
 
@@ -46,11 +46,7 @@ child: Text("AI 🤖"),
 
 ),
 
-const Center(
-
-child: Text("Files 📂"),
-
-),
+const FilesScreen(),
 
 const Center(
 
