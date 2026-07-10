@@ -34,7 +34,46 @@ final storage = FileStorageService.instance;
 
 List<FileModel> files = [];
 
+IconData getFileIcon(String type){
 
+switch(type.toLowerCase()){
+
+
+case "pdf":
+return Icons.picture_as_pdf;
+
+
+case "doc":
+case "docx":
+return Icons.description;
+
+
+case "ppt":
+case "pptx":
+return Icons.slideshow;
+
+
+case "jpg":
+case "png":
+case "jpeg":
+return Icons.image;
+
+
+case "mp3":
+case "wav":
+return Icons.audio_file;
+
+
+case "mp4":
+return Icons.video_file;
+
+
+default:
+return Icons.insert_drive_file;
+
+}
+
+}
 
 @override
 void initState(){
@@ -219,13 +258,13 @@ ListTile(
 
 leading:
 
-const Icon(
+Icon(
 
-Icons.insert_drive_file,
+getFileIcon(file.type),
 
 color:
 
-Color(0xff7B2CBF),
+const Color(0xff7B2CBF),
 
 ),
 
@@ -245,10 +284,9 @@ subtitle:
 
 Text(
 
-file.type.toUpperCase(),
+"${file.type.toUpperCase()} • ${(file.size / 1024).toStringAsFixed(1)} KB\n${file.createdAt.day}/${file.createdAt.month}/${file.createdAt.year}",
 
 ),
-
 
 
 trailing:
