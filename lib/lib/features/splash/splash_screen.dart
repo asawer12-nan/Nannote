@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../home/home_screen.dart';
+import '../../core/main_navigation.dart';
 
 
 
@@ -47,7 +47,7 @@ MaterialPageRoute(
 
 builder:(context)
 
-=> const HomeScreen(),
+=> const MainNavigation(),
 
 ),
 
