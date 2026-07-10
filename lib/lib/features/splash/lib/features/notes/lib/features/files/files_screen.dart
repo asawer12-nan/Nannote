@@ -1,7 +1,69 @@
 import 'package:flutter/material.dart';
+import '../../models/file_model.dart';
+
+import '../../services/file_storage_service.dart';
+
+import 'package:file_picker/file_picker.dart';
+
+class FilesScreen extends StatelessWidget {Future<void> pickFile() async {
 
 
-class FilesScreen extends StatelessWidget {
+final result = await FilePicker.platform.pickFiles();
+
+
+
+if(result != null){
+
+
+final file = result.files.first;
+
+
+
+final newFile = FileModel(
+
+id:
+
+DateTime.now().toString(),
+
+name:
+
+file.name,
+
+type:
+
+file.extension ?? "unknown",
+
+path:
+
+file.path ?? "",
+
+size:
+
+file.size,
+
+createdAt:
+
+DateTime.now(),
+
+offlineAvailable:
+
+true,
+
+);
+
+
+
+await FileStorageService.instance
+
+.addFile(newFile);
+
+
+
+}
+
+
+
+}
 
 
 const FilesScreen({super.key});
