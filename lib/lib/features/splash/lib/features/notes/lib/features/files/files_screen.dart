@@ -34,7 +34,22 @@ final storage = FileStorageService.instance;
 
 List<FileModel> files = [];
 List<FileModel> filteredFiles = [];
+final List<String> categories = [
 
+"Medical 🩺",
+
+"University 🎓",
+
+"School 📚",
+
+"Work 💼",
+
+"Personal 📌",
+
+];
+
+
+String selectedCategory = "Personal 📌";
 TextEditingController searchController = TextEditingController();
 IconData getFileIcon(String type){
 
@@ -105,7 +120,59 @@ filteredFiles = data;
 
 }
 
+Future<void> showCategoryDialog() async {
 
+await showDialog(
+
+context: context,
+
+builder: (context){
+
+return AlertDialog(
+
+title: const Text("Choose category 📂"),
+
+
+content:
+
+DropdownButton<String>(
+
+value: selectedCategory,
+
+
+items:
+
+categories.map((category){
+
+return DropdownMenuItem(
+
+value: category,
+
+child: Text(category),
+
+);
+
+}).toList(),
+
+
+onChanged: (value){
+
+selectedCategory = value!;
+
+Navigator.pop(context);
+
+},
+
+),
+
+
+);
+
+},
+
+);
+
+}
 
 Future<void> pickFile() async {
 
@@ -118,7 +185,7 @@ if(result != null){
 
 
 final file = result.files.first;
-
+await showCategoryDialog();
 
 final savedPath = await OfflineFileService.instance
     .saveFile(File(file.path!));
@@ -139,7 +206,7 @@ size: file.size,
 createdAt: DateTime.now(),
 
 offlineAvailable: true,
-
+category: selectedCategory,
 );
 
 
